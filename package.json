@@ -1,6 +1,12 @@
 {
   "name": "cantus-js-utils",
   "version": "0.1.0",
+  "license": "AGPL-3.0",
+  "author": {
+    "email": "kiyomi@mja.moe",
+    "name": "iaMJ",
+    "url": "https://mja.moe"
+  },
   "private": true,
   "type": "module",
   "scripts": {

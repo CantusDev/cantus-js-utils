@@ -19,6 +19,7 @@
     "@types/jsdom": "^30.0.0"
   },
   "dependencies": {
+    "happy-dom": "^21.0.4",
     "jsdom": "^31.0.1"
   }
 }

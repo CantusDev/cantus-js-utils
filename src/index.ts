@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { createInterface } from "node:readline";
-import { JSDOM } from "jsdom";
+import { Window } from "happy-dom";
 
 const decodeBase32 = (input: string): Buffer => {
 	const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -24,12 +24,10 @@ const decodeBase32 = (input: string): Buffer => {
 let domReady = false;
 const ensureDom = (url?: string) => {
 	if (domReady) return;
-	const dom = new JSDOM("<!doctype html><html><body></body></html>", {
-		url: url || "https://localhost/",
-	});
+	const win = new Window({ url: url || "https://localhost/" });
 	Object.assign(globalThis, {
-		window: dom.window,
-		document: dom.window.document,
+		window: win,
+		document: win.document,
 	});
 	domReady = true;
 };
@@ -148,12 +146,12 @@ rl.on("line", async (line) => {
 			const buf = Buffer.alloc(8);
 			buf.writeBigUInt64BE(BigInt(counter));
 			const hmac = createHmac("sha1", secret).update(buf).digest();
-			const offset = hmac[hmac.length - 1] & 0x0f;
+			const offset = (hmac[hmac.length - 1] ?? 0) & 0x0f;
 			const code =
-				(((hmac[offset] & 0x7f) << 24) |
-					(hmac[offset + 1] << 16) |
-					(hmac[offset + 2] << 8) |
-					hmac[offset + 3]) %
+				((((hmac[offset] ?? 0) & 0x7f) << 24) |
+					((hmac[offset + 1] ?? 0) << 16) |
+					((hmac[offset + 2] ?? 0) << 8) |
+					(hmac[offset + 3] ?? 0)) %
 				10 ** digits;
 			writeResp(id, { result: String(code).padStart(digits, "0") });
 			return;

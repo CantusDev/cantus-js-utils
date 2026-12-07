@@ -1,11 +1,22 @@
+<div align="center">
+
 # cantus-js-utils
 
-Lightweight standalone JS/TS & DOM sidecar over `stdin`/`stdout` newline-delimited JSON-RPC, compiled to a native binary via `bun build --compile` so low-level projects (Rust, Go, C++, etc.) can execute JS without embedding V8 or QuickJS.
+**a tiny standalone sidecar for running scripts & dom without embedding an engine.**
+
+[![Bun](https://img.shields.io/badge/Bun-compile-fbf0df?logo=bun&logoColor=black)](https://bun.sh)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
+</div>
+
+---
+
+`cantus-js-utils` lets Rust, Go, or C++ services (such as [`cantus-yt`](https://github.com/CantusDev/cantus-yt)) execute JavaScript, DOM scripts, HTTP requests, and crypto helpers over newline-delimited JSON-RPC without embedding V8 or QuickJS.
 
 ## Methods
 
 | Method | Params | Description |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `ping` | — | Health check (`"pong"`) |
 | `eval` | `code`, `args?`, `dom?`, `url?` | Evaluate a JS expression (`dom: true` enables `window`/`document` via `jsdom`) |
 | `exec` | `code`, `fn`, `args?`, `dom?`, `url?` | Execute multi-statement JS and call `fn(...args)` |
@@ -22,3 +33,7 @@ bun install
 bun run build
 # Output: ./dist/cantus-js-utils
 ```
+
+## License
+
+Licensed under **AGPL-3.0** — see [`LICENSE`](LICENSE).
